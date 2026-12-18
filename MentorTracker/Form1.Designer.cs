@@ -46,12 +46,12 @@ partial class Form1
         groupBox2 = new System.Windows.Forms.GroupBox();
         groupBox3 = new System.Windows.Forms.GroupBox();
         dutyHistoryGrid = new System.Windows.Forms.DataGridView();
+        groupBox4 = new System.Windows.Forms.GroupBox();
+        totalClearsLabel = new System.Windows.Forms.Label();
         Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
         Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
         Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
         Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        groupBox4 = new System.Windows.Forms.GroupBox();
-        totalClearsLabel = new System.Windows.Forms.Label();
         groupBox1.SuspendLayout();
         groupBox2.SuspendLayout();
         groupBox3.SuspendLayout();
@@ -65,7 +65,7 @@ partial class Form1
         registerDutyButton.Location = new System.Drawing.Point(181, 80);
         registerDutyButton.Name = "registerDutyButton";
         registerDutyButton.Size = new System.Drawing.Size(112, 23);
-        registerDutyButton.TabIndex = 1;
+        registerDutyButton.TabIndex = 3;
         registerDutyButton.Text = "Register Duty";
         toolTip1.SetToolTip(registerDutyButton, "Start tracking the selected duty.");
         registerDutyButton.UseVisualStyleBackColor = true;
@@ -81,19 +81,20 @@ partial class Form1
         dutyTypeCombo.Location = new System.Drawing.Point(99, 22);
         dutyTypeCombo.Name = "dutyTypeCombo";
         dutyTypeCombo.Size = new System.Drawing.Size(194, 23);
-        dutyTypeCombo.TabIndex = 2;
+        dutyTypeCombo.TabIndex = 0;
         dutyTypeCombo.SelectedIndexChanged += dutyTypeCombo_SelectedIndexChanged;
         // 
         // dutyNameCombo
         // 
-        dutyNameCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        dutyNameCombo.DropDownWidth = 240;
         dutyNameCombo.Enabled = false;
-        dutyNameCombo.FormattingEnabled = true;
         dutyNameCombo.Location = new System.Drawing.Point(99, 51);
         dutyNameCombo.Name = "dutyNameCombo";
         dutyNameCombo.Size = new System.Drawing.Size(194, 23);
-        dutyNameCombo.TabIndex = 3;
+        dutyNameCombo.TabIndex = 1;
         dutyNameCombo.SelectedIndexChanged += dutyNameCombo_SelectedIndexChanged;
+        dutyNameCombo.TextUpdate += dutyNameCombo_TextUpdate;
+        dutyNameCombo.DropDownClosed += dutyNameCombo_DropDownClosed;
         // 
         // Label1
         // 
@@ -119,7 +120,7 @@ partial class Form1
         refilledCheck.Location = new System.Drawing.Point(99, 83);
         refilledCheck.Name = "refilledCheck";
         refilledCheck.Size = new System.Drawing.Size(70, 19);
-        refilledCheck.TabIndex = 6;
+        refilledCheck.TabIndex = 2;
         refilledCheck.Text = "Refilled?";
         toolTip1.SetToolTip(refilledCheck, "Did you refill for this duty?");
         refilledCheck.UseVisualStyleBackColor = true;
@@ -147,7 +148,7 @@ partial class Form1
         cancelButton.Location = new System.Drawing.Point(250, 45);
         cancelButton.Name = "cancelButton";
         cancelButton.Size = new System.Drawing.Size(116, 23);
-        cancelButton.TabIndex = 10;
+        cancelButton.TabIndex = 6;
         cancelButton.Text = "Cancel";
         toolTip1.SetToolTip(cancelButton, "Clear the active duty without saving anything.");
         cancelButton.UseVisualStyleBackColor = true;
@@ -159,7 +160,7 @@ partial class Form1
         abandonButton.Location = new System.Drawing.Point(128, 45);
         abandonButton.Name = "abandonButton";
         abandonButton.Size = new System.Drawing.Size(116, 23);
-        abandonButton.TabIndex = 9;
+        abandonButton.TabIndex = 5;
         abandonButton.Text = "Abandoned";
         toolTip1.SetToolTip(abandonButton, "Mark this duty as abandoned and save.");
         abandonButton.UseVisualStyleBackColor = true;
@@ -171,7 +172,7 @@ partial class Form1
         clearButton.Location = new System.Drawing.Point(6, 45);
         clearButton.Name = "clearButton";
         clearButton.Size = new System.Drawing.Size(116, 23);
-        clearButton.TabIndex = 8;
+        clearButton.TabIndex = 4;
         clearButton.Text = "Cleared";
         toolTip1.SetToolTip(clearButton, "Mark this duty as cleared and save.");
         clearButton.UseVisualStyleBackColor = true;
@@ -231,12 +232,33 @@ partial class Form1
         dutyHistoryGrid.ShowRowErrors = false;
         dutyHistoryGrid.Size = new System.Drawing.Size(493, 332);
         dutyHistoryGrid.TabIndex = 0;
+        dutyHistoryGrid.TabStop = false;
         dutyHistoryGrid.Text = "dataGridView1";
+        // 
+        // groupBox4
+        // 
+        groupBox4.Controls.Add(totalClearsLabel);
+        groupBox4.Location = new System.Drawing.Point(317, 12);
+        groupBox4.Name = "groupBox4";
+        groupBox4.Size = new System.Drawing.Size(194, 115);
+        groupBox4.TabIndex = 11;
+        groupBox4.TabStop = false;
+        groupBox4.Text = "Fun Stats";
+        // 
+        // totalClearsLabel
+        // 
+        totalClearsLabel.AutoSize = true;
+        totalClearsLabel.Font = new System.Drawing.Font("Consolas", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
+        totalClearsLabel.Location = new System.Drawing.Point(6, 17);
+        totalClearsLabel.Name = "totalClearsLabel";
+        totalClearsLabel.Size = new System.Drawing.Size(49, 15);
+        totalClearsLabel.TabIndex = 0;
+        totalClearsLabel.Text = "label3";
         // 
         // Column1
         // 
         Column1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-        Column1.FillWeight = 45F;
+        Column1.FillWeight = 25F;
         Column1.HeaderText = "#";
         Column1.Name = "Column1";
         Column1.ReadOnly = true;
@@ -271,26 +293,6 @@ partial class Form1
         Column4.Resizable = System.Windows.Forms.DataGridViewTriState.False;
         Column4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
         // 
-        // groupBox4
-        // 
-        groupBox4.Controls.Add(totalClearsLabel);
-        groupBox4.Location = new System.Drawing.Point(317, 12);
-        groupBox4.Name = "groupBox4";
-        groupBox4.Size = new System.Drawing.Size(194, 115);
-        groupBox4.TabIndex = 11;
-        groupBox4.TabStop = false;
-        groupBox4.Text = "Fun Stats";
-        // 
-        // totalClearsLabel
-        // 
-        totalClearsLabel.AutoSize = true;
-        totalClearsLabel.Font = new System.Drawing.Font("Consolas", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
-        totalClearsLabel.Location = new System.Drawing.Point(6, 17);
-        totalClearsLabel.Name = "totalClearsLabel";
-        totalClearsLabel.Size = new System.Drawing.Size(49, 15);
-        totalClearsLabel.TabIndex = 0;
-        totalClearsLabel.Text = "label3";
-        // 
         // Form1
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -306,7 +308,6 @@ partial class Form1
         SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
         StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         Text = "Mentor Roulette Tracker";
-        TopMost = true;
         Load += Form1_Load;
         groupBox1.ResumeLayout(false);
         groupBox1.PerformLayout();

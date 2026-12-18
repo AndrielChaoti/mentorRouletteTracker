@@ -7,6 +7,7 @@ public partial class Form1 : Form
 {
     private int _dutySelectedType = -1;
     private DutyInfo? _currentDuty;
+    private object[]? _dutyNameCache;
 
 
     public Form1()
@@ -48,7 +49,15 @@ public partial class Form1 : Form
     {
         // don't try to start an empty duty
         if (dutyNameCombo.Text == string.Empty) return;
-
+        // make sure a real duty is selected
+        if (!_dutyNameCache.Contains(dutyNameCombo.Text))
+        {
+            MessageBox.Show($"Duty {dutyNameCombo.Text} not found!", "Invalid Duty",  MessageBoxButtons.OK);
+            dutyNameCombo.Text = string.Empty;
+            dutyNameCombo.SelectedIndex = -1;
+            return;
+        }
+        
         _currentDuty = new DutyInfo(dutyNameCombo.Text, refilledCheck.Checked);
         currentDutyLabel.Text = $"({dutyTypeCombo.Text}) {_currentDuty.DutyName} {(_currentDuty.Refilled ? " (Refilled)" : "")}";
         clearButton.Enabled = true;
@@ -61,38 +70,43 @@ public partial class Form1 : Form
     {
         _dutySelectedType = dutyTypeCombo.SelectedIndex;
         // populate the name list with the appropriate duties
-        dutyNameCombo.Items.Clear();
+        dutyNameCombo.DataSource = null;
         dutyNameCombo.Enabled = true;
         switch (_dutySelectedType)
         {
             case 0:
-                dutyNameCombo.Items.AddRange(DutyAssignments.Leveling);
+                _dutyNameCache = DutyAssignments.Leveling;
                 break;
             case 1:
-                dutyNameCombo.Items.AddRange(DutyAssignments.HighLevel);
+                _dutyNameCache = DutyAssignments.HighLevel;
                 break;
             case 2:
-                dutyNameCombo.Items.AddRange(DutyAssignments.Trials);
+                _dutyNameCache = DutyAssignments.Trials;
                 break;
             case 3:
-                dutyNameCombo.Items.AddRange(DutyAssignments.MainScenario);
+                _dutyNameCache = DutyAssignments.MainScenario;
                 break;
             case 4:
-                dutyNameCombo.Items.AddRange(DutyAssignments.Guildhests);
+                _dutyNameCache = DutyAssignments.Guildhests;
                 break;
             case 5:
-                dutyNameCombo.Items.AddRange(DutyAssignments.AllianceRaids);
+                _dutyNameCache = DutyAssignments.AllianceRaids;
                 break;
             case 6:
-                dutyNameCombo.Items.AddRange(DutyAssignments.NormalRaids);
+                _dutyNameCache = DutyAssignments.NormalRaids;
                 break;
             case 7:
-                dutyNameCombo.Items.AddRange(DutyAssignments.ExtremeTrials);
+                _dutyNameCache = DutyAssignments.ExtremeTrials;
                 break;
             default:
+                _dutyNameCache = null;
                 dutyNameCombo.Enabled = false;
                 break;
         }
+
+        if (_dutyNameCache is null) return;
+        dutyNameCombo.DataSource = _dutyNameCache;
+        dutyNameCombo.SelectedIndex = -1;
     }
 
     private void clearButton_Click(object sender, EventArgs e)
@@ -144,5 +158,41 @@ public partial class Form1 : Form
     private void dutyNameCombo_SelectedIndexChanged(object sender, EventArgs e)
     {
         registerDutyButton.Enabled = true;
+    }
+
+    private void dutyNameCombo_TextUpdate(object sender, EventArgs e)
+    {
+        if (_dutyNameCache is null) return;
+        var searchText = dutyNameCombo.Text;
+        if (string.IsNullOrWhiteSpace(searchText))
+        {
+            dutyNameCombo.DataSource = _dutyNameCache;
+            dutyNameCombo.SelectedIndex = -1;
+        }
+        else
+        {
+            var localCache = _dutyNameCache.Where(x => x.ToString().Contains(searchText, StringComparison.CurrentCultureIgnoreCase)).ToArray();
+
+            // update the combo box
+            dutyNameCombo.DataSource = localCache;
+            dutyNameCombo.DroppedDown = true;
+            dutyNameCombo.Cursor = Cursors.Default;
+
+            // force text to match the filter
+            dutyNameCombo.Text = searchText;
+
+            // move cursor to end
+            dutyNameCombo.SelectionStart = searchText.Length;
+            dutyNameCombo.SelectionLength = 0;
+        }
+    }
+
+    private void dutyNameCombo_DropDownClosed(object sender, EventArgs e)
+    {
+        if (dutyNameCombo.Items.Count != 0) return;
+        // reset the combo box if we closed it with no results, prevents a crash
+        dutyNameCombo.DataSource = _dutyNameCache;
+        dutyNameCombo.Text = string.Empty;
+        dutyNameCombo.SelectedIndex = -1;
     }
 }
