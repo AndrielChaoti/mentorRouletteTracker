@@ -6,6 +6,11 @@
         <Nullable>enable</Nullable>
         <UseWindowsForms>true</UseWindowsForms>
         <ImplicitUsings>enable</ImplicitUsings>
+        <ApplicationIcon>61540.ico</ApplicationIcon>
+        <Authors>AndrielChaoti</Authors>
+        <Description>A program to track Mentor Roulette duties</Description>
+        <Copyright>2026 AndrielChaoti </Copyright>
+        <PackageIcon>61540.png</PackageIcon>
     </PropertyGroup>
 
 </Project>

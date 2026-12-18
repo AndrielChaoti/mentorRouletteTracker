@@ -4,6 +4,7 @@ namespace MentorTracker;
 
 static class Program
 {
+    public const string HistoryFile = "MentorTracker.csv";
     public static List<DutyInfo> DutyHistory = [];
 
     /// <summary>
@@ -13,19 +14,19 @@ static class Program
     static void Main()
     {
         // load the duty saved data
-        if(!File.Exists("MentorTracker.csv"))
+        if(!File.Exists(HistoryFile))
         {
             var result = MessageBox.Show("MentorTracker.csv file could not be found, create a new file?","Mentor Roulette Tracker", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
             if (result == DialogResult.Yes)
             {
-                File.Create("MentorTracker.csv").Close();
+                File.Create(HistoryFile).Close();
             }
             else
             {
                 return;
             }
         }
-        using (TextFieldParser parser = new TextFieldParser("MentorTracker.csv"))
+        using (var parser = new TextFieldParser(HistoryFile))
         {
             parser.TextFieldType = FieldType.Delimited;
             parser.SetDelimiters(",");
@@ -33,7 +34,7 @@ static class Program
             {
                 var fields = parser.ReadFields();
                 if (fields is null) break;
-                DutyHistory.Add(new DutyInfo(fields[0], fields[1] == "TRUE", fields[2] == "TRUE"));
+                DutyHistory.Add(new DutyInfo(fields[0], fields[1] == "True", fields[2] == "True"));
             }
         }
         
