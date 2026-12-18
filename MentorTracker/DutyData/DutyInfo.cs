@@ -1,4 +1,4 @@
-﻿namespace MentorTracker;
+﻿namespace MentorTracker.DutyData;
 
 internal class DutyInfo(string dutyName, bool refilled)
 {

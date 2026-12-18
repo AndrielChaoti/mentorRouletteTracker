@@ -1,10 +1,10 @@
 using System.ComponentModel;
+using MentorTracker.DutyData;
 
 namespace MentorTracker;
 
 public partial class Form1 : Form
 {
-
     private int _dutySelectedType = -1;
     private DutyInfo? _currentDuty;
 
@@ -48,7 +48,7 @@ public partial class Form1 : Form
     {
         // don't try to start an empty duty
         if (dutyNameCombo.Text == string.Empty) return;
-        
+
         _currentDuty = new DutyInfo(dutyNameCombo.Text, refilledCheck.Checked);
         currentDutyLabel.Text = $"({dutyTypeCombo.Text}) {_currentDuty.DutyName} {(_currentDuty.Refilled ? " (Refilled)" : "")}";
         clearButton.Enabled = true;
@@ -63,7 +63,7 @@ public partial class Form1 : Form
         // populate the name list with the appropriate duties
         dutyNameCombo.Items.Clear();
         dutyNameCombo.Enabled = true;
-        switch(_dutySelectedType)
+        switch (_dutySelectedType)
         {
             case 0:
                 dutyNameCombo.Items.AddRange(DutyAssignments.Leveling);
@@ -106,6 +106,7 @@ public partial class Form1 : Form
             w.WriteLine(line);
             w.Flush();
         }
+
         ResetControls();
     }
 
@@ -120,9 +121,10 @@ public partial class Form1 : Form
             w.WriteLine(line);
             w.Flush();
         }
+
         ResetControls();
     }
-    
+
     private void ResetControls()
     {
         _currentDuty = null;

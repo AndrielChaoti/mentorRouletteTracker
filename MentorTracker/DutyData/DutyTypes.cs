@@ -1,4 +1,4 @@
-﻿namespace MentorTracker;
+﻿namespace MentorTracker.DutyData;
 
 public enum DutyType
 {
