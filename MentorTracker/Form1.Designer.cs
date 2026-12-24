@@ -46,12 +46,12 @@ partial class Form1
         groupBox2 = new System.Windows.Forms.GroupBox();
         groupBox3 = new System.Windows.Forms.GroupBox();
         dutyHistoryGrid = new System.Windows.Forms.DataGridView();
-        groupBox4 = new System.Windows.Forms.GroupBox();
-        totalClearsLabel = new System.Windows.Forms.Label();
         Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
         Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
         Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
         Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        groupBox4 = new System.Windows.Forms.GroupBox();
+        totalClearsLabel = new System.Windows.Forms.Label();
         groupBox1.SuspendLayout();
         groupBox2.SuspendLayout();
         groupBox3.SuspendLayout();
@@ -235,26 +235,6 @@ partial class Form1
         dutyHistoryGrid.TabStop = false;
         dutyHistoryGrid.Text = "dataGridView1";
         // 
-        // groupBox4
-        // 
-        groupBox4.Controls.Add(totalClearsLabel);
-        groupBox4.Location = new System.Drawing.Point(317, 12);
-        groupBox4.Name = "groupBox4";
-        groupBox4.Size = new System.Drawing.Size(194, 115);
-        groupBox4.TabIndex = 11;
-        groupBox4.TabStop = false;
-        groupBox4.Text = "Fun Stats";
-        // 
-        // totalClearsLabel
-        // 
-        totalClearsLabel.AutoSize = true;
-        totalClearsLabel.Font = new System.Drawing.Font("Consolas", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
-        totalClearsLabel.Location = new System.Drawing.Point(6, 17);
-        totalClearsLabel.Name = "totalClearsLabel";
-        totalClearsLabel.Size = new System.Drawing.Size(49, 15);
-        totalClearsLabel.TabIndex = 0;
-        totalClearsLabel.Text = "label3";
-        // 
         // Column1
         // 
         Column1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
@@ -293,6 +273,26 @@ partial class Form1
         Column4.Resizable = System.Windows.Forms.DataGridViewTriState.False;
         Column4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
         // 
+        // groupBox4
+        // 
+        groupBox4.Controls.Add(totalClearsLabel);
+        groupBox4.Location = new System.Drawing.Point(317, 12);
+        groupBox4.Name = "groupBox4";
+        groupBox4.Size = new System.Drawing.Size(194, 115);
+        groupBox4.TabIndex = 11;
+        groupBox4.TabStop = false;
+        groupBox4.Text = "Fun Stats";
+        // 
+        // totalClearsLabel
+        // 
+        totalClearsLabel.AutoSize = true;
+        totalClearsLabel.Font = new System.Drawing.Font("Consolas", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
+        totalClearsLabel.Location = new System.Drawing.Point(6, 17);
+        totalClearsLabel.Name = "totalClearsLabel";
+        totalClearsLabel.Size = new System.Drawing.Size(49, 15);
+        totalClearsLabel.TabIndex = 0;
+        totalClearsLabel.Text = "label3";
+        // 
         // Form1
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -308,6 +308,7 @@ partial class Form1
         SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
         StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         Text = "Mentor Roulette Tracker";
+        FormClosing += Form1_FormClosing;
         Load += Form1_Load;
         groupBox1.ResumeLayout(false);
         groupBox1.PerformLayout();

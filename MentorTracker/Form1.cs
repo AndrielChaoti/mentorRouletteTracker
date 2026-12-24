@@ -195,4 +195,12 @@ public partial class Form1 : Form
         dutyNameCombo.Text = string.Empty;
         dutyNameCombo.SelectedIndex = -1;
     }
+
+    private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+    {
+        if (_currentDuty is null) return;
+        var result = MessageBox.Show("You have a duty currently active. Do you want to save it first?", "Confirm Exit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+        if (result == DialogResult.Yes)
+            e.Cancel = true;
+    }
 }
